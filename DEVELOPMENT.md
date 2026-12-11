@@ -97,10 +97,11 @@ Run `golangci-lint fmt` to apply the configured formatting, including gofumpt.
 
 ## Vulnerability checks
 
-For a local vulnerability check, run the `go run` command from the
-[govulncheck workflow](.github/workflows/govulncheck.yml) at the repository root.
-The workflow pins the scanner version; update that pin explicitly when upgrading
-the scanner. Each run still consults the current Go vulnerability database.
+CI runs the [govulncheck workflow](.github/workflows/govulncheck.yml) on pull
+requests and pushes to `main`. Run it on demand with
+`gh workflow run govulncheck.yml --ref <branch-or-tag>`, or run the workflow's
+`go run` command at the repository root. The scan reports the Go and scanner
+versions and the update time of the vulnerability database.
 
 ## Tests
 
